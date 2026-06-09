@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Male Fertility Self-Check | Semen Check Navigator</title>
+    <meta
+      name="description"
+      content="A short public-facing self-check to help organize when to consider semen testing or consulting a medical professional during fertility planning. This is not a diagnosis."
+    />
+    <style>
+      :root {
+        --bg: #f3f6fb;
+        --card: #ffffff;
+        --text: #17324d;
+        --muted: #5e7388;
+        --line: #d8e2ee;
+        --accent: #1e6bb8;
+        --accent-dark: #15528f;
+        --accent-soft: #e9f3ff;
+        --warn: #fff4df;
+        --warn-line: #f2d289;
+        --shadow: 0 18px 45px rgba(22, 55, 88, 0.08);
+        --radius: 20px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+        background: linear-gradient(180deg, #f7faff 0%, var(--bg) 100%);
+        color: var(--text);
+      }
+
+      .shell {
+        width: min(860px, calc(100% - 32px));
+        margin: 32px auto 20px;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid rgba(216, 226, 238, 0.9);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 28px;
+      }
+
+      .card + .card {
+        margin-top: 20px;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      h1, h2, h3 {
+        margin: 0 0 12px;
+        line-height: 1.35;
+      }
+
+      .lead {
+        margin: 0 0 16px;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .intro-list,
+      .bullet-list {
+        margin: 0;
+        padding-left: 20px;
+        color: var(--text);
+        line-height: 1.8;
+      }
+
+      .notice {
+        margin: 18px 0 20px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: var(--warn);
+        border: 1px solid var(--warn-line);
+        line-height: 1.7;
+      }
+
+      .notice.soft {
+        background: #f8fbff;
+        border-color: #d9e7f8;
+      }
+
+      .promo-card {
+        margin-top: 18px;
+        padding: 18px;
+        border-radius: 16px;
+        background: linear-gradient(180deg, #f5fbff 0%, #eef7ff 100%);
+        border: 1px solid #cfe4fb;
+      }
+
+      .promo-card h3 {
+        margin-bottom: 10px;
+      }
+
+      .promo-card p {
+        margin: 0;
+        line-height: 1.8;
+      }
+
+      .promo-note {
+        margin-top: 10px !important;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      button {
+        appearance: none;
+        border: none;
+        border-radius: 999px;
+        padding: 13px 18px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s ease;
+      }
+
+      button.primary {
+        background: var(--accent);
+        color: white;
+      }
+
+      button.primary:hover {
+        background: var(--accent-dark);
+      }
+
+      button.secondary {
+        background: #eef4fa;
+        color: var(--text);
+      }
+
+      button.secondary:hover {
+        background: #e2edf8;
+      }
+
+      button:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+      }
+
+      .progress-wrap {
+        margin-bottom: 24px;
+      }
+
+      .progress-meta {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 13px;
+        color: var(--muted);
+        margin-bottom: 10px;
+      }
+
+      .progress-bar {
+        height: 8px;
+        background: #edf2f7;
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .progress-bar > div {
+        height: 100%;
+        width: 10%;
+        background: linear-gradient(90deg, #70b0ff 0%, var(--accent) 100%);
+      }
+
+      .question-title {
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.5;
+        margin: 0 0 8px;
+      }
+
+      .question-help {
+        margin: 0 0 20px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .answer-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .choice {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 16px;
+        cursor: pointer;
+        transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+      }
+
+      .choice:hover {
+        border-color: #a9c8ea;
+        background: #fbfdff;
+        transform: translateY(-1px);
+      }
+
+      .choice input {
+        margin-top: 4px;
+      }
+
+      .choice.selected {
+        border-color: var(--accent);
+        background: var(--accent-soft);
+      }
+
+      .choice-title {
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .choice-desc {
+        color: var(--muted);
+        line-height: 1.6;
+        font-size: 14px;
+      }
+
+      .actions {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .result-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 20px;
+      }
+
+      .result-summary {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .footer {
+        width: min(860px, calc(100% - 32px));
+        margin: 0 auto 28px;
+        color: var(--muted);
+        font-size: 13px;
+        text-align: center;
+      }
+
+      @media (max-width: 680px) {
+        .shell {
+          width: min(100% - 20px, 860px);
+          margin-top: 18px;
+        }
+
+        .card {
+          padding: 20px;
+          border-radius: 18px;
+        }
+
+        .question-title {
+          font-size: 22px;
+        }
+
+        .result-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .actions {
+          flex-direction: column-reverse;
+        }
+
+        button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero card" id="introCard">
+        <span class="eyebrow">Semen Check Navigator</span>
+        <h1>Male Fertility Self-Check</h1>
+        <p class="lead">
+          Answer around 10 short questions to receive general guidance on whether it may be worth considering
+          <strong>semen testing or a medical consultation</strong>.
+          The result is shown in 3 levels:
+          <strong>consultation recommended</strong>,
+          <strong>consider consultation</strong>, or
+          <strong>watchful waiting may be reasonable</strong>.
+        </p>
+        <ul class="intro-list">
+          <li>Can be used anonymously</li>
+          <li>Takes about 1–2 minutes</li>
+          <li>This is not a diagnosis, but general reference information for discussing testing or medical consultation</li>
+        </ul>
+        <div class="notice">
+          <strong>Important:</strong>
+          If you have severe scrotal pain, sudden swelling, or genital symptoms with fever, please seek in-person medical care promptly rather than relying on this tool.
+        </div>
+        <button id="startButton" class="primary">Start the Check</button>
+      </section>
+
+      <section class="card hidden" id="quizCard">
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="stepLabel">Question 1 / 10</span>
+            <span id="stepHint">One question at a time</span>
+          </div>
+          <div class="progress-bar"><div id="progressBar"></div></div>
+        </div>
+
+        <div class="question-block">
+          <p class="question-title" id="questionTitle"></p>
+          <p class="question-help" id="questionHelp"></p>
+          <form id="answerForm" class="answer-list"></form>
+        </div>
+
+        <div class="actions">
+          <button id="backButton" class="secondary" type="button">Back</button>
+          <button id="nextButton" class="primary" type="button">Next</button>
+        </div>
+      </section>
+
+      <section class="card hidden" id="resultCard">
+        <span class="eyebrow">Result</span>
+        <h2 id="resultTitle"></h2>
+        <p id="resultSummary" class="lead result-summary"></p>
+
+        <div class="result-grid">
+          <div>
+            <h3>Why</h3>
+            <ul id="reasonList" class="bullet-list"></ul>
+          </div>
+          <div>
+            <h3>Suggested next steps</h3>
+            <ul id="nextStepList" class="bullet-list"></ul>
+          </div>
+        </div>
+
+        <div class="notice soft" id="resultDisclaimer">
+          This is a general self-check for public use and is not a diagnosis. Please consult a medical professional about whether testing or an in-person visit is appropriate for your situation.
+        </div>
+
+        <div class="promo-card" id="promoCard">
+          <h3>Additional reference information</h3>
+          <p id="promoText">
+            Depending on the clinic, blood test information may sometimes be used as reference information for risk assessment related to total motile sperm count.
+            This may serve as one supplementary discussion point when considering male-factor evaluation.
+          </p>
+          <p class="promo-note" id="promoNote">
+            * This is not a diagnosis and does not replace physician assessment or semen testing. Please discuss appropriateness and interpretation with a medical professional.
+          </p>
+        </div>
+
+        <div class="actions result-actions">
+          <button id="restartButton" class="secondary" type="button">Start Again</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Prototype for general public use. No personal information is transmitted.</p>
+    </footer>
+
+    <script>
+      const questions = [
+        {
+          id: 'duration',
+          type: 'radio',
+          title: 'How long have you been trying to conceive?',
+          help: 'An approximate answer is fine. If you have not started trying yet, please choose the last option.',
+          options: [
+            { value: 'over12', label: 'More than 1 year', desc: 'In general, this is a stage when male-factor evaluation is often worth considering.', score: 4, reason: 'More than 1 year has passed since trying to conceive' },
+            { value: '6to12', label: '6 months to less than 1 year', desc: 'Depending on the situation, earlier evaluation may be helpful.', score: 2, reason: 'At least 6 months have passed since trying to conceive' },
+            { value: 'under6', label: 'Less than 6 months', desc: 'If there are no other factors, urgency may be relatively low.', score: 0 },
+            { value: 'notTrying', label: 'Not trying yet, but want to understand things in advance', desc: 'For people who want information for future planning.', score: 1, reason: 'Would like to check in advance for future fertility planning' }
+          ]
+        },
+        {
+          id: 'partnerAge',
+          type: 'radio',
+          title: 'Which age range is closest to your partner’s age?',
+          help: 'If you are not sure, you can select “Not sure.”',
+          options: [
+            { value: 'under35', label: 'Under 35', score: 0 },
+            { value: '35to39', label: '35–39', score: 1, reason: 'Partner age may make earlier evaluation more useful' },
+            { value: '40plus', label: '40 or older', score: 2, reason: 'Time considerations may increase the value of earlier evaluation' },
+            { value: 'unknown', label: 'Not sure / Not applicable', score: 0 }
+          ]
+        },
+        {
+          id: 'priorPregnancy',
+          type: 'radio',
+          title: 'Have you ever achieved a pregnancy before?',
+          help: 'It does not have to have been with your current partner.',
+          options: [
+            { value: 'no', label: 'No', score: 2, reason: 'No prior pregnancy has been achieved' },
+            { value: 'yes', label: 'Yes', score: 0 },
+            { value: 'unknown', label: 'Not sure / Prefer not to say', score: 0 }
+          ]
+        },
+        {
+          id: 'undescended',
+          type: 'radio',
+          title: 'Were you ever told that you had an undescended testis as a child?',
+          help: 'A best-effort answer is fine.',
+          options: [
+            { value: 'yes', label: 'Yes', score: 3, reason: 'History of undescended testis' },
+            { value: 'no', label: 'No', score: 0 },
+            { value: 'unknown', label: 'Not sure', score: 1, reason: 'History of undescended testis is unclear' }
+          ]
+        },
+        {
+          id: 'surgery',
+          type: 'radio',
+          title: 'Have you had surgery involving the testes, scrotum, or groin, or have you been told you have a varicocele?',
+          help: 'This includes inguinal hernia repair, scrotal surgery, or having been told you have a varicocele.',
+          options: [
+            { value: 'yes', label: 'Yes', score: 3, reason: 'History of related surgery or varicocele' },
+            { value: 'no', label: 'No', score: 0 },
+            { value: 'unknown', label: 'Not sure', score: 1 }
+          ]
+        },
+        {
+          id: 'sexualFunction',
+          type: 'radio',
+          title: 'Do you have concerns related to erection or ejaculation?',
+          help: 'Examples include difficulty ejaculating, possible retrograde ejaculation, pain, or difficulty having intercourse.',
+          options: [
+            { value: 'yes', label: 'Yes', score: 3, reason: 'There are concerns related to erection or ejaculation' },
+            { value: 'no', label: 'No', score: 0 }
+          ]
+        },
+        {
+          id: 'medication',
+          type: 'radio',
+          title: 'Are you currently taking hair-loss medication such as finasteride or dutasteride?',
+          help: 'If you are unsure, please check with your doctor or pharmacist.',
+          options: [
+            { value: 'yes', label: 'Yes', score: 2, reason: 'Currently taking hair-loss medication' },
+            { value: 'no', label: 'No', score: 0 },
+            { value: 'unknown', label: 'Not sure', score: 0 }
+          ]
+        },
+        {
+          id: 'lifestyle',
+          type: 'checkbox',
+          title: 'Please select any that apply (multiple answers allowed)',
+          help: 'If none apply, choose “None of the above.”',
+          options: [
+            { value: 'smoking', label: 'Smoking', score: 1, reason: 'Smoking habit is present' },
+            { value: 'obesity', label: 'Tendency toward obesity', score: 1, reason: 'Tendency toward obesity is present' },
+            { value: 'stress', label: 'High stress', score: 1, reason: 'Ongoing high stress is present' },
+            { value: 'sleep', label: 'Lack of sleep', score: 1, reason: 'Lack of sleep is present' },
+            { value: 'heat', label: 'Heat exposure (frequent sauna, long hot baths, laptop on lap, etc.)', score: 1, reason: 'Heat exposure is present' },
+            { value: 'none', label: 'None of the above', score: 0, exclusive: true }
+          ]
+        },
+        {
+          id: 'symptoms',
+          type: 'radio',
+          title: 'Do you have symptoms such as testicular pain, discomfort, or swelling?',
+          help: 'If there is sudden severe pain, swelling, or fever, prompt in-person evaluation should take priority.',
+          options: [
+            { value: 'acute', label: 'Sudden severe pain, sudden swelling, or symptoms with fever', score: 99, urgent: true, reason: 'Acute symptoms are present' },
+            { value: 'mild', label: 'Not sudden, but there is pain, discomfort, or swelling', score: 3, reason: 'There are testicular or scrotal symptoms' },
+            { value: 'none', label: 'None', score: 0 }
+          ]
+        }
+      ];
+
+      const state = {
+        step: 0,
+        answers: {}
+      };
+
+      const introCard = document.getElementById('introCard');
+      const quizCard = document.getElementById('quizCard');
+      const resultCard = document.getElementById('resultCard');
+      const startButton = document.getElementById('startButton');
+      const backButton = document.getElementById('backButton');
+      const nextButton = document.getElementById('nextButton');
+      const restartButton = document.getElementById('restartButton');
+      const questionTitle = document.getElementById('questionTitle');
+      const questionHelp = document.getElementById('questionHelp');
+      const answerForm = document.getElementById('answerForm');
+      const stepLabel = document.getElementById('stepLabel');
+      const progressBar = document.getElementById('progressBar');
+
+      startButton.addEventListener('click', () => {
+        introCard.classList.add('hidden');
+        resultCard.classList.add('hidden');
+        quizCard.classList.remove('hidden');
+        state.step = 0;
+        state.answers = {};
+        renderQuestion();
+      });
+
+      backButton.addEventListener('click', () => {
+        if (state.step > 0) {
+          state.step -= 1;
+          renderQuestion();
+        }
+      });
+
+      nextButton.addEventListener('click', () => {
+        if (!saveCurrentAnswer()) return;
+        if (state.step === questions.length - 1) {
+          showResult();
+          return;
+        }
+        state.step += 1;
+        renderQuestion();
+      });
+
+      restartButton.addEventListener('click', () => {
+        resultCard.classList.add('hidden');
+        introCard.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      function renderQuestion() {
+        const q = questions[state.step];
+        stepLabel.textContent = `Question ${state.step + 1} / ${questions.length}`;
+        progressBar.style.width = `${((state.step + 1) / questions.length) * 100}%`;
+        questionTitle.textContent = q.title;
+        questionHelp.textContent = q.help || '';
+        backButton.disabled = state.step === 0;
+        answerForm.innerHTML = '';
+
+        const previous = state.answers[q.id];
+
+        q.options.forEach((option, index) => {
+          const label = document.createElement('label');
+          label.className = 'choice';
+
+          const input = document.createElement('input');
+          input.type = q.type === 'checkbox' ? 'checkbox' : 'radio';
+          input.name = q.id;
+          input.value = option.value;
+          input.id = `${q.id}_${index}`;
+
+          if (q.type === 'checkbox' && Array.isArray(previous)) input.checked = previous.includes(option.value);
+          if (q.type === 'radio' && previous === option.value) input.checked = true;
+
+          input.addEventListener('change', () => {
+            if (q.type === 'checkbox') handleExclusiveCheckbox(q.id, option.value, input.checked);
+            updateSelectedStyles();
+          });
+
+          const content = document.createElement('div');
+          const title = document.createElement('div');
+          title.className = 'choice-title';
+          title.textContent = option.label;
+          content.appendChild(title);
+
+          if (option.desc) {
+            const desc = document.createElement('div');
+            desc.className = 'choice-desc';
+            desc.textContent = option.desc;
+            content.appendChild(desc);
+          }
+
+          label.appendChild(input);
+          label.appendChild(content);
+          answerForm.appendChild(label);
+        });
+
+        updateSelectedStyles();
+      }
+
+      function handleExclusiveCheckbox(questionId, value, checked) {
+        const q = questions.find((item) => item.id === questionId);
+        const selectedOption = q.options.find((item) => item.value === value);
+        const inputs = [...answerForm.querySelectorAll('input[type="checkbox"]')];
+
+        if (selectedOption?.exclusive && checked) {
+          inputs.forEach((input) => {
+            if (input.value !== value) input.checked = false;
+          });
+        }
+
+        if (!selectedOption?.exclusive && checked) {
+          inputs.forEach((input) => {
+            const option = q.options.find((item) => item.value === input.value);
+            if (option?.exclusive) input.checked = false;
+          });
+        }
+      }
+
+      function updateSelectedStyles() {
+        answerForm.querySelectorAll('.choice').forEach((choice) => {
+          const input = choice.querySelector('input');
+          choice.classList.toggle('selected', input.checked);
+        });
+      }
+
+      function saveCurrentAnswer() {
+        const q = questions[state.step];
+
+        if (q.type === 'radio') {
+          const checked = answerForm.querySelector('input[type="radio"]:checked');
+          if (!checked) {
+            alert('Please select one option.');
+            return false;
+          }
+          state.answers[q.id] = checked.value;
+          return true;
+        }
+
+        const checked = [...answerForm.querySelectorAll('input[type="checkbox"]:checked')].map((input) => input.value);
+        if (!checked.length) {
+          alert('Please select at least one option. If none apply, select “None of the above.”');
+          return false;
+        }
+        state.answers[q.id] = checked;
+        return true;
+      }
+
+      function getSelectedOptions(q) {
+        const answer = state.answers[q.id];
+        if (q.type === 'checkbox') return q.options.filter((option) => answer.includes(option.value));
+        return q.options.filter((option) => option.value === answer);
+      }
+
+      function showResult() {
+        const reasons = [];
+        const nextSteps = [];
+        let score = 0;
+        let urgent = false;
+
+        questions.forEach((q) => {
+          const selectedOptions = getSelectedOptions(q);
+          selectedOptions.forEach((option) => {
+            if (option.urgent) urgent = true;
+            score += option.score || 0;
+            if (option.reason) reasons.push(option.reason);
+          });
+        });
+
+        const resultTitle = document.getElementById('resultTitle');
+        const resultSummary = document.getElementById('resultSummary');
+        const reasonList = document.getElementById('reasonList');
+        const nextStepList = document.getElementById('nextStepList');
+        const resultDisclaimer = document.getElementById('resultDisclaimer');
+        const promoText = document.getElementById('promoText');
+        const promoNote = document.getElementById('promoNote');
+
+        reasonList.innerHTML = '';
+        nextStepList.innerHTML = '';
+
+        let title;
+        let summary;
+        let promo;
+
+        if (urgent) {
+          title = 'Prompt in-person medical evaluation is recommended';
+          summary = 'If you have sudden severe pain, swelling, or symptoms with fever, in-person medical assessment should take priority before semen testing.';
+          nextSteps.push('Please seek prompt care from urology, an emergency department, or another accessible medical service.');
+          nextSteps.push('After acute symptoms settle, discuss semen testing if appropriate.');
+          promo = 'After acute symptoms have settled, some clinics may use blood test information as reference information for risk assessment related to total motile sperm count when discussing male-factor evaluation.';
+        } else if (score >= 8) {
+          title = 'Semen testing or medical consultation is recommended';
+          summary = 'Based on your answers, it may be reasonable to discuss semen testing and male-factor evaluation with a medical professional.';
+          nextSteps.push('Please consult a male infertility clinic, urologist, or fertility clinic about male-factor evaluation including semen testing.');
+          nextSteps.push('If appropriate, discuss supplementary evaluation such as blood testing with your clinician.');
+          promo = 'Depending on the clinic, blood test information may be used as reference information for risk assessment related to total motile sperm count. It can serve as one additional discussion point alongside semen testing and physician assessment.';
+        } else if (score >= 4) {
+          title = 'Consider semen testing or medical consultation';
+          summary = 'This does not necessarily indicate a serious problem, but depending on your background, discussing semen testing or male-factor evaluation may be worthwhile.';
+          nextSteps.push('Based on fertility duration, age, and symptoms, consider consulting within the next few months, including discussion of semen testing.');
+          nextSteps.push('Along with lifestyle review, seek medical advice if you have symptoms or concerns.');
+          promo = 'If you are unsure whether to undergo semen testing, some clinics may discuss blood test-based risk assessment related to total motile sperm count as one source of reference information.';
+        } else {
+          title = 'Immediate urgency may be low';
+          summary = 'Based on this questionnaire alone, there may not be a strong indication for urgent testing, but discussing semen testing or male-factor evaluation can still be useful if you have concerns.';
+          nextSteps.push('If relevant, consider reviewing smoking, sleep, and heat exposure habits.');
+          nextSteps.push('If time trying to conceive becomes longer, symptoms appear, or concern increases, discuss semen testing with a medical professional.');
+          promo = 'If you want to understand male-factor status earlier for future planning, some clinics may discuss blood test-based risk assessment related to total motile sperm count as reference information.';
+        }
+
+        if (!reasons.length) reasons.push('No major risk factors were strongly identified from this questionnaire.');
+
+        appendList(reasonList, unique(reasons));
+        appendList(nextStepList, nextSteps);
+
+        resultTitle.textContent = title;
+        resultSummary.textContent = summary;
+        promoText.textContent = promo;
+        promoNote.textContent = '* Blood test-based risk assessment related to total motile sperm count is reference information only. It is not a diagnosis and does not replace physician assessment or semen testing.';
+        resultDisclaimer.textContent = urgent
+          ? 'If acute symptoms are present, in-person medical evaluation should take priority regardless of this tool’s result. This is not a diagnosis.'
+          : 'This is a general self-check for public use and is not a diagnosis. Please discuss whether testing or consultation is appropriate with a medical professional.';
+
+        quizCard.classList.add('hidden');
+        resultCard.classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function appendList(element, items) {
+        items.forEach((item) => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          element.appendChild(li);
+        });
+      }
+
+      function unique(arr) {
+        return [...new Set(arr)];
+      }
+    </script>
+  </body>
+</html>
